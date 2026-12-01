@@ -1,0 +1,42 @@
+# 사람(User)과 그룹(Group)에게 권한 주기
+
+# 1) 무엇을: Pod와 Deployment를 읽는 Role (그룹이 다른 리소스는 rules 항목을 나눠 적는다)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: app-viewer
+rules:
+- apiGroups: [""]                    # Pod는 core 그룹 (apiVersion: v1)
+  resources: ["pods"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: ["apps"]                # Deployment는 apps 그룹 (apiVersion: apps/v1)
+  resources: ["deployments"]
+  verbs: ["get", "list", "watch"]
+---
+# 2) 사용자 한 명에게: jane에게 pod-reader를 준다
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: jane-pod-reader
+subjects:
+- kind: User                         # 사람 한 명
+  name: jane                         # 인증서나 로그인 토큰에 적힌 사용자 이름
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: pod-reader
+  apiGroup: rbac.authorization.k8s.io
+---
+# 3) 그룹 전체에게: dev-team 그룹에 속한 모든 사용자에게 app-viewer를 준다
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dev-team-app-viewer
+subjects:
+- kind: Group                        # 그룹에 속한 모든 사용자
+  name: dev-team
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: app-viewer
+  apiGroup: rbac.authorization.k8s.io
