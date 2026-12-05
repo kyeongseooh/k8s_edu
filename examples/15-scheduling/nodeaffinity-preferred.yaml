@@ -1,0 +1,29 @@
+# disktype=ssd 노드를 선호하지만, 없으면 아무 노드에나 배치한다
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prefer-ssd
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: prefer-ssd
+  template:
+    metadata:
+      labels:
+        app: prefer-ssd
+    spec:
+      terminationGracePeriodSeconds: 2
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:   # 선호: 맞는 노드가 없어도 배치한다
+          - weight: 100            # 1~100. 조건에 맞는 노드에 더해 줄 점수
+            preference:
+              matchExpressions:
+              - key: disktype
+                operator: In
+                values:
+                - ssd
+      containers:
+      - name: nginx
+        image: nginx:1.27-alpine

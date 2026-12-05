@@ -1,0 +1,26 @@
+# cache Pod를 노드마다 하나씩만 둔다 (podAntiAffinity)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cache
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cache
+  template:
+    metadata:
+      labels:
+        app: cache
+    spec:
+      terminationGracePeriodSeconds: 2
+      affinity:
+        podAntiAffinity:           # "이런 Pod가 있는 곳은 피한다"
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app: cache         # app=cache Pod가 이미 있는
+            topologyKey: kubernetes.io/hostname              # 같은 노드에는 가지 않는다
+      containers:
+      - name: nginx
+        image: nginx:1.27-alpine

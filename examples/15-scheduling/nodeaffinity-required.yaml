@@ -1,0 +1,29 @@
+# disktype이 ssd 또는 nvme인 노드에만 배치한다 (nodeSelector로는 쓸 수 없는 '또는' 조건)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fast-app
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: fast-app
+  template:
+    metadata:
+      labels:
+        app: fast-app
+    spec:
+      terminationGracePeriodSeconds: 2
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:    # 필수: 맞는 노드가 없으면 Pending
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: disktype
+                operator: In       # 값이 목록 중 하나이면 된다
+                values:
+                - ssd
+                - nvme
+      containers:
+      - name: nginx
+        image: nginx:1.27-alpine

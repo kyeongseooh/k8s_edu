@@ -35,6 +35,7 @@ kubectl get events --sort-by=.lastTimestamp   # 네임스페이스 전체에서 
 |---|---|---|
 | `didn't match Pod's node affinity/selector` | nodeSelector/affinity에 맞는 노드 없음 | [15](15-scheduling.md) |
 | `had untolerated taint` | 노드의 taint를 견디는 toleration 없음 | [15](15-scheduling.md) |
+| `didn't match pod affinity rules` | podAffinity의 기준이 되는 Pod가 있는 노드 없음 | [15](15-scheduling.md) |
 | `didn't match pod anti-affinity rules` | anti-affinity 때문에 갈 노드 없음 | [15](15-scheduling.md) |
 | `Insufficient cpu` / `Insufficient memory` | requests를 줄 수 있는 노드 없음 (단위 실수 확인) | [17](17-resources.md) |
 | `unbound immediate PersistentVolumeClaims` | PVC가 `Pending` | [06](06-pv-pvc.md) |

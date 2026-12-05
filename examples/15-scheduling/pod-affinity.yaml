@@ -1,0 +1,32 @@
+# front Pod를 cache Pod가 있는 노드에, 노드마다 하나씩 둔다 (podAffinity + podAntiAffinity)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: front
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: front
+  template:
+    metadata:
+      labels:
+        app: front
+    spec:
+      terminationGracePeriodSeconds: 2
+      affinity:
+        podAffinity:               # "이런 Pod가 있는 곳으로 간다"
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app: cache         # app=cache Pod가 있는
+            topologyKey: kubernetes.io/hostname              # 바로 그 노드로 간다
+        podAntiAffinity:           # "이런 Pod가 있는 곳은 피한다"
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app: front         # app=front Pod가 이미 있는
+            topologyKey: kubernetes.io/hostname              # 같은 노드에는 가지 않는다
+      containers:
+      - name: nginx
+        image: nginx:1.27-alpine
