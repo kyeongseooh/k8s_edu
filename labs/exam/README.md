@@ -72,6 +72,9 @@
 - 레이블: `app=healthcheck`, `tier=frontend`
 - 컨테이너 `web`: 이미지 `nginx:1.27-alpine`
 - 컨테이너 `checker`: 이미지 `busybox:1.36`. 5초마다 같은 Pod의 `web` 컨테이너에 HTTP 요청을 보내고, 성공하면 `OK`가 들어간 한 줄을 표준 출력에 찍는다.
+-       while true; do
+        wget -q -O /dev/null http://127.0.0.1:80/ && echo "$(date +%T) web OK" || echo "$(date +%T) web FAIL"
+        sleep 5
 
 ### 3. 뜨지 않는 Pod 고치기 (6점) — [01장](../../docs/01-pod.md)
 
