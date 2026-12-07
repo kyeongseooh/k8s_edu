@@ -1,0 +1,16 @@
+# LimitRange의 max(메모리 512Mi)보다 큰 상한을 적은 Pod
+apiVersion: v1
+kind: Pod
+metadata:
+  name: too-big
+spec:
+  containers:
+  - name: nginx
+    image: nginx:1.27-alpine
+    resources:
+      requests:
+        cpu: 100m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 1Gi              # max는 512Mi

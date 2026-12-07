@@ -18,7 +18,7 @@
 | 3. 데이터 지키기 | [06 PV/PVC](docs/06-pv-pvc.md) → [07 StatefulSet](docs/07-statefulset.md) → [08 Headless Service](docs/08-headless-service.md) | 영구 저장소, Retain/Delete 회수 정책, 고정된 이름을 가진 Pod |
 | 4. 서비스 운영 | [09 DaemonSet](docs/09-daemonset.md) → [10 Ingress](docs/10-ingress.md) → [11 RBAC](docs/11-rbac.md) → [12 NetworkPolicy](docs/12-networkpolicy.md) | 노드마다 하나씩 띄우기, 외부 HTTP 진입점, 권한과 네트워크 차단 |
 | 5. 클러스터 관리 | [13 Cordon/Drain](docs/13-cordon-drain.md) → [14 etcd 백업·복원](docs/14-etcd-backup-restore.md) → [15 스케줄링](docs/15-scheduling.md) | 노드 점검, 클러스터 상태 백업, Pod가 놓일 노드 정하기 |
-| 6. 안정적으로 실행 | [16 Probe](docs/16-probes.md) → [17 Requests/Limits](docs/17-resources.md) → [18 Job/CronJob](docs/18-batch.md) | 상태 검사, 자원 예약과 상한, 한 번 실행하고 끝나는 작업 |
+| 6. 안정적으로 실행 | [16 Probe](docs/16-probes.md) → [17 Requests/Limits·LimitRange·ResourceQuota](docs/17-resources.md) → [18 Job/CronJob](docs/18-batch.md) | 상태 검사, 자원 예약과 상한·네임스페이스 쿼터, 한 번 실행하고 끝나는 작업 |
 
 - **막혔을 때:** [증상별 치트시트](docs/cheatsheet.md)
 - **기초 다음 과정:** [Kubernetes 위에서 데이터 플랫폼 운영하기](platform/README.md) — Harbor, Argo CD, Airflow, Keycloak, 모니터링과 스토리지

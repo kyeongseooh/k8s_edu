@@ -1,0 +1,25 @@
+# 쿼터 실습용 Deployment: Pod 하나가 CPU 0.2코어를 예약한다
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: shop
+  template:
+    metadata:
+      labels:
+        app: shop
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.27-alpine
+        resources:
+          requests:
+            cpu: 200m            # Pod 하나에 0.2코어 → 3개면 0.6코어
+            memory: 64Mi
+          limits:
+            cpu: 200m
+            memory: 128Mi

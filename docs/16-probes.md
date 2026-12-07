@@ -357,4 +357,4 @@ startupProbe는 "시작이 끝날 때까지는 liveness와 readiness 검사를 �
 
 ---
 
-다음 장: [17. Requests / Limits — 자원 예약과 상한](17-resources.md)
+다음 장: [17. Requests / Limits, LimitRange, ResourceQuota — 자원 예약과 상한](17-resources.md)

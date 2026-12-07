@@ -67,6 +67,9 @@ kubectl describe svc <서비스>              # targetPort가 컨테이너 포�
 |---|---|---|---|
 | Deployment | `apply`가 거부됨 | selector와 template 레이블 불일치 | [02](02-deployment.md) |
 | Deployment | 배포가 끝나지 않음 | 새 Pod가 준비되지 못함 (이미지, Probe) → `rollout undo` | [02](02-deployment.md) |
+| Deployment | `READY`가 모자란데 `Pending` Pod도 없음 | ResourceQuota 초과 → `describe rs`의 `exceeded quota`, `describe quota` | [17](17-resources.md) |
+| Pod | 만들 때 `must specify limits.cpu ...` | ResourceQuota가 있는 네임스페이스에서 `resources`를 안 적음 | [17](17-resources.md) |
+| Pod | 만들 때 `maximum cpu/memory usage per Container is ...` | LimitRange의 min/max를 벗어남 → `describe limitrange` | [17](17-resources.md) |
 | PVC | `Pending` | StorageClass 이름 오타, 기본 StorageClass 없음 | [06](06-pv-pvc.md) |
 | PV | `Released`로 남음 | 회수 정책이 `Retain` | [06](06-pv-pvc.md) |
 | StatefulSet | Pod가 하나만 뜨고 멈춤 | 앞 번호 Pod가 준비되지 못함 (PVC 확인) | [07](07-statefulset.md) |
@@ -153,7 +156,7 @@ kubectl get nodes                                         # 모두 Ready인가 (
 kubectl describe nodes | grep -E '^Name:|^Taints:'        # 워커 노드의 Taints가 <none>인가
 kubectl get nodes -L disktype,dedicated                   # 실습용 레이블이 남아 있지 않은가
 kubectl get pv | grep -E 'NAME|edu-lab'                   # Released로 남은 PV가 없는가
-kubectl get all,pvc,configmap,secret,ingress,networkpolicy,role,rolebinding,pdb   # 네임스페이스에 남은 것
+kubectl get all,pvc,configmap,secret,ingress,networkpolicy,role,rolebinding,pdb,limitrange,quota   # 네임스페이스에 남은 것
 ```
 
 | 남아 있는 것 | 되돌리는 명령 |

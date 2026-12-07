@@ -1,0 +1,12 @@
+# 네임스페이스 "전체 합계"에 적용되는 한도
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: lab-quota
+spec:
+  hard:
+    requests.cpu: "1"        # 모든 Pod의 CPU requests 합계는 1코어까지
+    requests.memory: 1Gi     # 모든 Pod의 메모리 requests 합계
+    limits.cpu: "2"          # 모든 Pod의 CPU limits 합계
+    limits.memory: 2Gi       # 모든 Pod의 메모리 limits 합계
+    pods: "10"               # Pod 개수
